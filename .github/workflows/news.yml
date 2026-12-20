@@ -1,8 +1,8 @@
 name: Daily news build
 
 on:
-  schedule:
-    - cron: "0 22 * * 0-4"  # 한국시간 월~금 07:00 (UTC 일~목 22:00)
+  # GitHub의 schedule은 무료 저장소에서 몇 시간씩 밀리거나 아예 건너뛴다.
+  # 그래서 예약은 외부(cron-job.org)에서 걸고, 여기서는 호출만 받는다.
   workflow_dispatch: {}
 
 permissions:
@@ -17,6 +17,7 @@ jobs:
       - name: 페이지 생성
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python build.py
 
       - name: 커밋 & 배포
